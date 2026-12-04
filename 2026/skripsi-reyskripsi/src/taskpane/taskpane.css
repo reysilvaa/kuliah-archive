@@ -1,0 +1,122 @@
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f9fafb;
+    color: #1f2937;
+}
+
+:global(.dashboard-header) {
+    padding: 24px 24px 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+:global(.app-grid) {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 24px;
+}
+
+:global(.screen) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f9fafb;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+:global(.screen.active) {
+    transform: translateX(0);
+}
+
+#app-body {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-color: #f9fafb;
+}
+
+.dashboard-title {
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.dashboard-subtitle {
+    color: #4b5563;
+    margin-top: 4px;
+}
+
+#module-container {
+    height: 100%;
+    width: 100%;
+}
+
+:global(.ai-message-body) pre {
+    background: #1f2937;
+    color: #e5e7eb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+:global(.ai-message-body) :not(pre) > code {
+    background: #e5e7eb;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12px;
+}
+
+:global(.ai-message-body) ul,
+:global(.ai-message-body) ol {
+    margin: 6px 0;
+    padding-left: 20px;
+}
+
+:global(.ai-message-body) h1,
+:global(.ai-message-body) h2,
+:global(.ai-message-body) h3,
+:global(.ai-message-body) h4 {
+    margin: 10px 0 4px;
+    font-size: 14px;
+}
+
+:global(.ai-message-body) blockquote {
+    border-left: 3px solid #cbd5e1;
+    margin: 6px 0;
+    padding-left: 10px;
+    color: #475569;
+}
+
+:global(.ai-message-body) table {
+    border-collapse: collapse;
+    margin: 8px 0;
+}
+
+:global(.ai-message-body) th,
+:global(.ai-message-body) td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+:global(.ai-message-body) a {
+    color: #0284c7;
+}
+

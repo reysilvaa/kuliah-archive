@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siapkan ReySkripsi Word Add-in | Rey Workbench Learn</title>
+  <script defer src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css"/>
+</head>
+<body class="bg-[#f5f5f5] text-[#171717] font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="bg-[#242424] text-white h-12 flex items-center justify-between px-4 sm:px-8 shadow-sm text-sm border-b border-gray-800">
+    <div class="flex items-center gap-4">
+      <a href="https://github.com/rey-workbench" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 font-semibold text-white hover:text-gray-200">
+        <img src="https://avatars.githubusercontent.com/u/233570773?s=200&v=4" alt="Rey Workbench" class="w-6 h-6 rounded-full border border-gray-500">
+        <span class="text-base tracking-tight font-bold">Rey Workbench <span class="font-normal text-gray-400">| Learn</span></span>
+      </a>
+    </div>
+    <div class="flex items-center gap-3 text-xs font-medium text-gray-300">
+      <a href="/reyskripsi-manager.exe" download class="bg-[#0078d4] hover:bg-blue-600 text-white font-semibold px-3 py-1.5 rounded transition-colors flex items-center gap-1.5">
+        <i class="ms-Icon ms-Icon--Download"></i> Unduh Installer
+      </a>
+    </div>
+  </header>
+
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
+    
+    <nav class="text-xs text-[#505050] flex items-center gap-2 mb-4">
+      <a href="https://github.com/rey-workbench" target="_blank" rel="noopener noreferrer" class="text-[#0078d4] hover:underline">Rey Workbench</a>
+      <span>/</span>
+      <a href="https://github.com/rey-workbench" target="_blank" rel="noopener noreferrer" class="text-[#0078d4] hover:underline">Dokumentasi</a>
+      <span>/</span>
+      <span class="text-[#171717]">ReySkripsi</span>
+    </nav>
+
+    <main class="bg-white border border-[#e0e0e0] rounded p-6 sm:p-10 shadow-sm">
+      
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#171717] mb-3 tracking-tight leading-snug">
+        Membuat dan Mengonfigurasi ReySkripsi Word Add-in
+      </h1>
+
+      <div class="flex items-center gap-3 text-xs text-[#616161] border-b border-[#e0e0e0] pb-4 mb-6">
+        <div class="flex items-center gap-2">
+          <img src="https://avatars.githubusercontent.com/u/233570773?s=200&v=4" alt="Rey Workbench" class="w-5 h-5 rounded-full">
+          <a href="https://github.com/rey-workbench" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#171717] hover:text-[#0078d4] hover:underline">
+            Rey Workbench (Reynald Silva)
+          </a>
+        </div>
+        <span>•</span>
+        <span>Terakhir Diperbarui: 12/08/2026</span>
+      </div>
+
+      <div class="text-[#242424] text-sm leading-relaxed space-y-5">
+        <p>
+          Dalam penyusunan karya ilmiah dan skripsi, <strong>ReySkripsi</strong> adalah wadah otomatisasi cerdas yang menerapkan standar format akademik Indonesia (KBBI & Pedoman Ejaan) langsung di dalam Microsoft Word.
+        </p>
+
+        <h2 class="text-lg font-bold text-[#171717] border-b border-[#e0e0e0] pb-2 mt-6 mb-3">
+          Fitur Utama Add-in
+        </h2>
+        
+        <ol class="list-decimal pl-5 space-y-2.5 text-[#242424]">
+          <li><strong>Auto Caption Bab:</strong> Penyisipan caption otomatis untuk Tabel & Gambar berdasar nomor BAB (Contoh: <code class="bg-[#f0f0f0] border border-[#d0d0d0] px-1.5 py-0.5 rounded text-xs font-mono">Tabel 1.1</code>). Terintegrasi dengan Word Native SEQ Field.</li>
+          <li><strong>KBBI & Foreign Word Scanner:</strong> Mendeteksi kata-kata bahasa asing dalam dokumen yang belum tercantum di KBBI dan memiringkannya (<em>Italic</em>) secara otomatis.</li>
+          <li><strong>Batch Manual Italic:</strong> Memiringkan kata-kata tertentu sekaligus di seluruh dokumen atau seleksi teks dengan opsi <em>Match Case</em>.</li>
+          <li><strong>Ask AI Assistant:</strong> Konsultasi dan analisis naskah berbasis AI (Gemini 3) langsung berdasarkan konteks isi dokumen Word Anda.</li>
+          <li><strong>AI Auto-Summarize Caption:</strong> Meringkas data tabel/gambar menjadi judul caption (maks 4 kata) menggunakan AI dalam 1x panggilan batch request hemat token.</li>
+          <li><strong>Penyimpanan Terenkripsi:</strong> API Key sensitif disimpan aman secara lokal menggunakan <strong>IndexedDB</strong> perangkat Anda.</li>
+        </ol>
+
+        <div class="pt-4">
+          <p class="font-semibold text-[#171717] mb-2">Tampilan Antarmuka Aplikasi Add-in:</p>
+          <div class="w-full overflow-hidden relative rounded border border-[#e0e0e0] bg-[#f9f9f9] shadow-inner">
+            <div class="carousel-track flex w-[400%] animate-[slide_12s_infinite]">
+              <img src="/assets/demo/demo-2.png" alt="Demo Home Taskpane" class="w-1/4 h-[360px] object-contain p-2">
+              <img src="/assets/demo/demo-3.png" alt="Demo Auto Language" class="w-1/4 h-[360px] object-contain p-2">
+              <img src="/assets/demo/demo-4.png" alt="Demo Batch Manual" class="w-1/4 h-[360px] object-contain p-2">
+              <img src="/assets/demo/demo-5.png" alt="Demo Ask AI Chatbot" class="w-1/4 h-[360px] object-contain p-2">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-[#e0e0e0] mt-8">
+          <h2 class="text-xl font-bold text-[#171717] mb-4">
+            Buat dan Pasang Add-in
+          </h2>
+
+          <div class="border-b border-[#e0e0e0] flex gap-8 mb-6 text-sm">
+            <button id="tab-desktop-btn" onclick="switchInstallTab('desktop')" class="font-bold py-2.5 text-[#0078d4] border-b-2 border-[#0078d4] flex items-center gap-2 transition-all">
+              <i class="ms-Icon ms-Icon--Devices3"></i> Untuk Word Desktop (Windows)
+            </button>
+            <button id="tab-web-btn" onclick="switchInstallTab('web')" class="font-medium py-2.5 text-[#616161] hover:text-[#171717] border-b-2 border-transparent flex items-center gap-2 transition-all">
+              <i class="ms-Icon ms-Icon--Globe"></i> Untuk Word Versi Web (Browser)
+            </button>
+          </div>
+
+          <div id="tab-desktop-content" class="transition-all duration-200">
+            <ol class="list-decimal pl-5 space-y-4 text-[#242424]">
+              <li>
+                <p>Unduh file installer <code class="bg-[#f0f0f0] border border-[#d0d0d0] px-1.5 py-0.5 rounded font-mono text-xs text-[#0078d4]">reyskripsi-manager.exe</code>:</p>
+                <div class="mt-2">
+                  <a href="/reyskripsi-manager.exe" download class="inline-flex items-center gap-2 bg-[#0078d4] hover:bg-blue-700 text-white font-semibold text-xs px-4 py-2 rounded shadow-sm transition-colors">
+                    <i class="ms-Icon ms-Icon--Download"></i> Unduh reyskripsi-manager.exe
+                  </a>
+                </div>
+              </li>
+              <li>
+                <p>Klik ganda (double click) file installer, lalu pilih <strong>Install Add-in</strong>.</p>
+                <div class="mt-2">
+                  <img src="/assets/demo/demo-1.png" alt="Tutorial Install" class="max-w-md w-full rounded border border-[#e0e0e0] shadow-sm">
+                </div>
+              </li>
+              <li>
+                <p>Buka <strong>Microsoft Word</strong> > pilih tab menu <strong>Home (Beranda)</strong> > pilih <strong>Add-ins</strong> > <strong>My Add-ins</strong> > klik ikon <strong>ReySkripsi</strong>.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div id="tab-web-content" class="hidden transition-all duration-200">
+            <ol class="list-decimal pl-5 space-y-3 text-[#242424]">
+              <li>
+                <p>Buka <a href="https://word.office.com" target="_blank" rel="noopener noreferrer" class="text-[#0078d4] font-semibold hover:underline">Word di Web (word.office.com)</a> dan buat atau buka dokumen baru.</p>
+              </li>
+              <li>
+                <p>Pergi ke tab <strong>Home</strong> atau <strong>Insert</strong>, lalu klik menu <strong>Add-ins</strong>.</p>
+              </li>
+              <li>
+                <p>Pilih <strong>Upload My Add-in</strong> dan pilih file <code class="bg-[#f0f0f0] border border-[#d0d0d0] px-1.5 py-0.5 rounded font-mono text-xs">manifest.xml</code> dari komputer Anda.</p>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <footer class="bg-white border-t border-[#e0e0e0] py-4 text-xs text-[#616161] text-center flex items-center justify-center gap-2">
+    <img src="https://avatars.githubusercontent.com/u/233570773?s=200&v=4" alt="Rey Workbench" class="w-4 h-4 rounded-full">
+    <span>© 2026 <a href="https://github.com/rey-workbench" target="_blank" rel="noopener noreferrer" class="hover:underline text-[#171717] font-semibold">Rey Workbench</a> • Microsoft Learn Conceptual Template</span>
+  </footer>
+
+  <script>
+    function switchInstallTab(tab) {
+      const desktopContent = document.getElementById('tab-desktop-content');
+      const webContent = document.getElementById('tab-web-content');
+      const desktopBtn = document.getElementById('tab-desktop-btn');
+      const webBtn = document.getElementById('tab-web-btn');
+
+      if (tab === 'desktop') {
+        desktopContent.classList.remove('hidden');
+        webContent.classList.add('hidden');
+
+        desktopBtn.className = "font-bold py-2.5 text-[#0078d4] border-b-2 border-[#0078d4] flex items-center gap-2 transition-all";
+        webBtn.className = "font-medium py-2.5 text-[#616161] hover:text-[#171717] border-b-2 border-transparent flex items-center gap-2 transition-all";
+      } else {
+        webContent.classList.remove('hidden');
+        desktopContent.classList.add('hidden');
+
+        webBtn.className = "font-bold py-2.5 text-[#0078d4] border-b-2 border-[#0078d4] flex items-center gap-2 transition-all";
+        desktopBtn.className = "font-medium py-2.5 text-[#616161] hover:text-[#171717] border-b-2 border-transparent flex items-center gap-2 transition-all";
+      }
+    }
+  </script>
+</body>
+</html>

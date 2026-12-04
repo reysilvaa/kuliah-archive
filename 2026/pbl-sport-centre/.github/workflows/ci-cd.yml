@@ -1,0 +1,140 @@
+name: CI/CD Backend Sport Center
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install global dependencies
+        run: npm install -g rimraf
+
+      - name: Create .env file for CI/CD
+        run: |
+          cat > .env << EOF
+          NODE_ENV=development
+          PORT=3000
+          DATABASE_URL=${{ secrets.DATABASE_URL || 'mysql://root:root@localhost:3306/sport_center_test' }}
+          JWT_SECRET=${{ secrets.JWT_SECRET || 'test_jwt_secret_for_ci_cd' }}
+          MIDTRANS_CLIENT_KEY=${{ secrets.MIDTRANS_CLIENT_KEY || 'SB-Mid-client-dummy' }}
+          MIDTRANS_SERVER_KEY=${{ secrets.MIDTRANS_SERVER_KEY || 'SB-Mid-server-dummy' }}
+          API_URL=${{ secrets.API_URL || 'http://localhost:3000' }}
+          API_URL_DEV=${{ secrets.API_URL_DEV || 'http://localhost:3000' }}
+          FRONTEND_URL=${{ secrets.FRONTEND_URL || 'https://sportcenter.mywire.org' }}
+          COOKIE_DOMAIN=
+          CACHE_TTL=300
+          REDIS_URL=${{ secrets.REDIS_URL || 'redis://localhost:6379' }}
+          REDIS_PASSWORD=${{ secrets.REDIS_PASSWORD || '' }}
+          REDIS_TTL=300
+          COOKIE_SECRET=${{ secrets.COOKIE_SECRET || 'test_cookie_secret_for_ci_cd' }}
+          COOKIE_MAX_AGE=86400000
+          CLOUDINARY_API_KEY=${{ secrets.CLOUDINARY_API_KEY || 'dummy_key' }}
+          CLOUDINARY_API_SECRET=${{ secrets.CLOUDINARY_API_SECRET || 'dummy_secret' }}
+          CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME || 'dummy_cloud_name' }}
+          EOF
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Build project
+        run: npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Copy build files to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          source: "dist/"
+          target: "/pbl/backend/dist/"
+
+      - name: Deploy to Production Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+            host: ${{ secrets.HOST }}
+            username: ${{ secrets.USERNAME }}
+            key: ${{ secrets.SSH_KEY }}
+            script: |
+              set -e
+              echo "=== Memulai deployment pada $(date) ==="
+  
+              source ~/.profile
+              source ~/.bashrc
+              export NVM_DIR="$HOME/.nvm"
+              [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  
+              echo "Node version: $(node -v)"
+              echo "NPM version: $(npm -v)"
+  
+              cd /pbl/backend
+  
+              echo "=> Menyiapkan dependensi"
+              if ! command -v pm2 &> /dev/null; then
+                echo "PM2 tidak ditemukan, menginstall..."
+                npm install -g pm2
+              fi
+  
+              echo "=> Menghentikan aplikasi lama (jika ada)"
+              pm2 stop backend || true
+  
+              echo "=> Menarik kode terbaru dari Git"
+              git pull origin main
+  
+              echo "=> Install ulang dependensi"
+              rm -rf node_modules package-lock.json
+              npm install --no-fund --no-audit
+  
+              echo "=> Generate ulang Prisma client"
+              npx prisma generate
+  
+              echo "=> Build ulang dan minify"
+              npm run build
+              node scripts/minify.js
+  
+              echo "=> Menjalankan ulang aplikasi dengan PM2"
+              pm2 reload backend --update-env || pm2 start dist/app.js --name backend
+  
+              echo "=> Status aplikasi:"
+              pm2 list
+  
+              echo "✅ Deployment selesai!"
+  

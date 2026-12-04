@@ -1,0 +1,9 @@
+packages:
+  - '.'
+allowBuilds:
+  core-js: true
+  puppeteer: true
+ignoredBuiltDependencies:
+  - esbuild
+allowedDeprecatedVersions:
+  lodash.isequal: "4.5.0"
