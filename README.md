@@ -23,3 +23,4 @@ Monorepo arsip proyek kuliah, PBL, skripsi, dan addons (Polinema JTI).
 | Skripsi | `skripsi/2026/oopedia` | `rey-workbench/oopedia` |
 | Addons | `addons/siakad-polinema` | `reysilvaa/Addons-SiakadPolinema` |
 | Addons | `addons/reyskripsi` | `rey-workbench/ReySkripsi` |
+| Magang | `magang/2025/msj-koperasi` | `reysilvaa/MSJ-Koperasi` |

@@ -1,0 +1,22 @@
+/* Custom CSS for number alignment */
+.text-number {
+    text-align: right !important;
+}
+
+.text-currency {
+    text-align: right !important;
+}
+
+/* Ensure numeric columns are right-aligned in tables */
+td.text-number,
+td.text-currency {
+    text-align: right !important;
+}
+
+/* For responsive tables */
+@media (max-width: 768px) {
+    .text-number,
+    .text-currency {
+        text-align: right !important;
+    }
+}

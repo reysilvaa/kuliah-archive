@@ -1,0 +1,15 @@
+{
+    "agents": [
+        "claude_code",
+        "copilot",
+        "cursor",
+        "kiro"
+    ],
+    "editors": [
+        "claude_code",
+        "cursor",
+        "kiro",
+        "vscode"
+    ],
+    "guidelines": []
+}
